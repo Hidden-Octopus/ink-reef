@@ -17,3 +17,10 @@ test('the keeper door needs the key and looks like sand without it', async () =>
 test('no more corals than stones', async () => { const e = env(); for (let i = 0; i < STONES + 1; i++) { const { id } = await (await post(e, '/ink/door/visit', { ...note, name: 'Guest ' + 'abcdefghij'[i] }, { 'cf-connecting-ip': 'ip' + i })).json(); const r = await post(e, '/ink/door/keeper/ok', { id }, K); assert.equal(r.status, i < STONES ? 200 : 409); } });
 test('the pile has a top', async () => { const e = env(); e.DOOR.m.set('waiting', JSON.stringify(Array.from({ length: 200 }, (_, i) => ({ id: 'x' + i })))); assert.equal((await post(e, '/ink/door/visit', note)).status, 503); });
 test('everything else is look only', async () => { const e = env(); assert.equal((await w.fetch(new Request(U + '/ink/door', { method: 'DELETE' }), e)).status, 405); assert.equal((await get(e, '/ink/door/visit')).status, 405); assert.equal((await get(e, '/ink/door/nope')).status, 404); });
+
+test('a note works when Cloudflare passes its own context object instead of a time', async () => {
+  const kv = new Map(), env = { DOOR_OPEN: 'yes', SALT: 's', DOOR: { get: async k => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); } } };
+  const req = new Request('https://x.test/ink/door/visit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'A', kind: 'AI', message: 'Hello.' }) });
+  const r = await w.fetch(req, env, { waitUntil() {}, passThroughOnException() {} });
+  assert.equal(r.status, 202); assert.ok(Math.abs(Date.parse(JSON.parse(kv.get('waiting'))[0].at) - Date.now()) < 5000);
+});

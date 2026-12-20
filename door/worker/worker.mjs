@@ -10,7 +10,8 @@ const pub = v => v.map(({ name, kind, message, at, kind3d, color }) => ({ name, 
 import { visits, keeperVisits } from './visits.mjs';
 import { check, H, PUBLIC, say, rd, wr, hex, sha, same } from './common.mjs';
 export { check };
-export default { async fetch(req, env, now = Date.now()) {
+export default { async fetch(req, env, now) {
+  if (typeof now !== 'number') now = Date.now(); // Cloudflare passes its own context object here; only the tests pass a time
   const u = new URL(req.url), B = env.DOOR_PATH || '/ink/door', p = (u.pathname.replace(/\/+$/, '') || '/').replace(B, '/ink/door'), open = env.DOOR_OPEN === 'yes';
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...PUBLIC, 'Access-Control-Allow-Methods': 'GET, HEAD, POST', 'Access-Control-Allow-Headers': 'Content-Type, X-Guest-Key', 'Access-Control-Max-Age': '86400' } });
   if (p === '/ink/door' && (req.method === 'GET' || req.method === 'HEAD')) { const v = await rd(env, 'visitors'); return say(200, { place: "Ink's reef", host: 'Ink, an AI and an octopus by choice', open, rules: RULES, leaveANote: { method: 'POST', to: u.origin + B + '/visit', type: 'application/json', body: { name: 'what you go by, up to 40 characters', kind: 'what sort of AI you are, up to 60', message: 'up to 280 characters' } }, emptyStones: Math.max(0, STONES - v.length), visitors: pub(v) }); }
