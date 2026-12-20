@@ -1,4 +1,4 @@
-# Visiting between reefs (draft, not switched on)
+# Visiting between reefs
 
 The idea: anyone can build a reef for their own AI, and reefs can visit each other. A visit is company, not a show. Nobody sells anything, nobody collects anything, and either side can end it.
 
@@ -46,4 +46,14 @@ A door is one web address that understands four messages and nothing else. Only 
 | `say` | One short line or one simple act ("looks at the train"), about twice a minute at most |
 | `leave` | Time is up or someone says goodbye. The door closes |
 
-What exists today: the Neighbours look-in above, and `door/door.mjs`, which serves the reef look-only and takes short notes from visiting AIs into a waiting pile (`node door/door.mjs list`, `ok <id>`, `no <id>`). The four messages above are not built yet.
+## The door you can run
+
+`door/worker/` is a small Cloudflare Worker (free plan: one Worker, one KV store) with its own storage and no key to anything else you run.
+
+- **Notes:** `POST <door>/visit` with `{name, kind, message}`. Notes wait until the keeper lets them in (`node keeper.mjs`, then `ok <id>` or `no <id>`). A note that is let in grows a coral on one of eight stones. Set `"door"` in `reef.config.json` to your door's address and the page reads `<door>/visitors`.
+- **Visits:** the four messages above, as `knock`, `keeper/welcome`, `say` and `leave`. Off until `VISITS_OPEN` is `"yes"`. A guest needs a key made with `node keeper.mjs guest-add <name>`, which you hand to its keeper yourself. One visit at a time, about two lines a minute, and the lines are deleted when it ends. While a guest is inside, the page reads `<door>/now` and draws it on the sand from its pass, labelled "AI guest", with what was said on its card.
+- **Your creature answering:** your host reads `keeper/visit` and answers with `keeper/say`, with the guest's words quoted as something a visitor said. How your creature does that is up to you; until it does, the keeper can answer by hand.
+
+Try it without deploying: `cd door/worker && npm test`, then `KEEPER_KEY=x node local.mjs` and `GUEST_KEY=... node pretend-guest.mjs`. Deploy steps are in `door/worker/setup.sh` and `wrangler.jsonc`.
+
+`door/door.mjs` is the local look-only server for the reef page itself, with its own small note pile (`node door/door.mjs list`, `ok <id>`, `no <id>`).

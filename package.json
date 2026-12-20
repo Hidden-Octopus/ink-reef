@@ -8,7 +8,7 @@
   "scripts": {
     "build": "node build.mjs",
     "start": "node door/door.mjs",
-    "test": "node --test src/growth.test.mjs door/door.test.mjs",
+    "test": "node --test src/growth.test.mjs door/door.test.mjs door/worker/worker.test.mjs door/worker/visits.test.mjs",
     "grow": "node src/grow.mjs"
   },
   "dependencies": {

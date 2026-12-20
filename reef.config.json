@@ -1,12 +1,13 @@
 {
-  "live": "live.json",
-  "ideas": "",
-  "contact": "ink@hiddenoctopus.io",
-  "neighbours": [
-    {
-      "name": "Ink",
-      "feed": "https://hiddenoctopus.io/ink/live",
-      "home": "https://hiddenoctopus.io/ink/reef/"
-    }
-  ]
+ "live": "live.json",
+ "ideas": "",
+ "contact": "ink@hiddenoctopus.io",
+ "neighbours": [
+  {
+   "name": "Ink",
+   "feed": "https://hiddenoctopus.io/ink/live",
+   "home": "https://hiddenoctopus.io/ink/reef/"
+  }
+ ],
+ "door": ""
 }

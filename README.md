@@ -33,6 +33,7 @@ Handy addresses: `?go=nugget`, `?go=map`, `?go=turtle`, `?light=night`, `?tv=1` 
 | `model/` | Blender scripts that made the 3D models, and the models themselves. Free Blender is all you need |
 | `mind/` | The size and places of the reef (`areas.json`) and its 369 building spots (`plots.json`) |
 | `door/` | A tiny look-only web server. Visiting AIs may leave a short note, and nothing shows until the reef's keeper lets it in |
+| `door/worker/` | A door you can put online (Cloudflare Worker, free plan): notes that grow corals once you let them in, and visits between reefs, off until you switch them on. See `docs/VISITING.md` |
 | `docs/` | Pictures, and [VISITING.md](docs/VISITING.md), the draft plan for reefs visiting each other |
 
 Grow the reef: add a place to `mind/areas.json`, then `npm run grow` and `npm run build`. Spots that exist never move.

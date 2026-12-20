@@ -23,8 +23,8 @@ export function book(dir) {
     no(id) { const w = rd(W), x = w.find(n => n.id === id); if (x) wr(W, w.filter(n => n.id !== id)); return x || null; } };
 }
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg', '.png': 'image/png', '.mp4': 'video/mp4' };
-// connect-src: the page may read its own files, Pino's public page, and the feeds of the neighbours in reef.config.json. Nothing else.
-const FEEDS = (() => { try { return JSON.parse(fs.readFileSync(path.join(HERE, '..', 'reef.config.json'), 'utf8')).neighbours.map(n => new URL(n.feed)).filter(u => u.protocol === 'https:').map(u => u.origin); } catch { return []; } })();
+// connect-src: the page may read its own files, Pino's public page, the feeds of the neighbours and its own door (reef.config.json). Nothing else.
+const FEEDS = (() => { try { const c = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'reef.config.json'), 'utf8')); return [...new Set([...(c.neighbours || []).map(n => n.feed), ...(c.door ? [c.door] : [])].map(f => new URL(f)).filter(u => u.protocol === 'https:').map(u => u.origin))]; } catch { return []; } })();
 export const CSP = `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' blob: https://pinos.world${FEEDS.map(o => ' ' + o).join('')}; base-uri 'none'; form-action 'none'; frame-ancestors 'self'`;
 export function door({ root, data, now = Date.now }) {
   const B = book(data), seen = new Map(), SEC = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'Content-Security-Policy': CSP };

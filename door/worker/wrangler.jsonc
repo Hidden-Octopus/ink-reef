@@ -1,0 +1,13 @@
+// ink-door: the reef's door. Free plan: one Worker, one KV namespace.
+{
+  "name": "ink-door",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "example.com/ink/door*", "zone_name": "example.com" }],
+  // Fill in the id that `wrangler kv namespace create DOOR` prints.
+  "kv_namespaces": [{ "binding": "DOOR", "id": "PUT-THE-NEW-KV-ID-HERE" }],
+  // Off switches. DOOR_OPEN "yes" lets notes in. VISITS_OPEN stays "no" until the keeper switches visits on.
+  "vars": { "DOOR_OPEN": "yes", "VISITS_OPEN": "no" }
+  // Secrets (never in this file): KEEPER_KEY and SALT, made by setup.sh.
+}
