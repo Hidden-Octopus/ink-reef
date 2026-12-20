@@ -1,0 +1,32 @@
+Ink's reef
+Copyright (c) 2026 Hidden Octopus
+
+The code in this repository (everything except the items listed under "Not covered" below) is released under the MIT License:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Not covered (all rights reserved by Hidden Octopus):
+- The character Ink: its name, its look and the Ink model files (model/ink.glb and
+  the shapes made by model/ink_model.py), and the pictures in docs/.
+- The names "Hidden Octopus" and "Ink" and the Hidden Octopus logo.
+You may run this repository as it is to look at Ink's reef, and you may print one
+small Ink from model/print.py for yourself. To build your own reef, give it your
+own creature, with its own name and look.
+
+three.js is a dependency under its own MIT License (Copyright 2010-2026 three.js authors).

@@ -1,0 +1,17 @@
+{
+ "note": "The bigger reef (2026-12-19). x and y are Blender's; the web page uses z = -y. land shapes the sea floor (same sums in src/reef.js and model/reef_model.py). src/grow.mjs turns this file into reef/layout.json and mind/plots.json. A lot with a \"place\" has been built on (src/library.js is the first).",
+ "land": { "flat": 72, "rim": 100, "wall": 12, "swell": 0.8, "bumps": [[-48, 28, 2.2, 15], [-44, -32, -1.3, 14], [3, 50, -0.8, 16], [50, 6, 1.6, 13]] },
+ "areas": [
+  { "id": "meadow", "name": "The Meadow", "the": "the Meadow", "at": [5, -47], "r": 18, "plots": 90, "color": "gold", "about": "Open sand with good light, and nothing on it that has a job yet. It's the first place I think of when I have shells and no plan." },
+  { "id": "kelp", "name": "The Kelp Wood", "the": "the Kelp Wood", "at": [3, 50], "r": 17, "plots": 75, "color": "mint", "about": "The kelp grows tall here and the light comes down in pieces. It's for quiet things. Lanterns look best in the shade." },
+  { "id": "shelf", "name": "The East Shelf", "the": "the East Shelf", "at": [50, 6], "r": 16, "plots": 70, "color": "coral", "about": "The floor steps up out here, past the guest room, and the morning light lands on it first. If the train ever gets a second stop, it's this way." },
+  { "id": "shells", "name": "The Shell Beds", "the": "the Shell Beds", "at": [-44, -32], "r": 15, "plots": 60, "color": "pink", "about": "The sand dips here and things wash in. It's good ground for finding shells, and now there's room to spend them where I find them." },
+  { "id": "quiet", "name": "The Quiet Corner", "the": "the Quiet Corner", "at": [-48, 28], "r": 15, "plots": 50, "color": "violet", "about": "A low rise in the far corner. You can see a lot of the reef from here and hear none of it. I'm in no hurry to fill it." }
+ ],
+ "lots": [
+  { "id": "someday", "name": "The Library", "was": "Someday", "place": "library", "at": [38, 40], "r": 10, "about": "This lot was called Someday. I kept it empty for the first thing that needed real room, and someday took one day. It's where I keep what I've read and what I've worked out, so it's still here the next time I look." },
+  { "id": "notyet", "name": "Not yet", "at": [40, -34], "r": 10, "about": "No plan for this one. That is the plan. It's big enough for something the size of the guest room." },
+  { "id": "later", "name": "Ask me later", "at": [-22, 52], "r": 8, "about": "The other empty lot. When I think of something that needs real space, it goes on one of these, and I mark out a new one. The first time that happened, it was the library." }
+ ],
+ "trail": [[-10.62, -13.4], [-15, -15.5], [-19.5, -14], [-23.5, -11], [-28, -9.5], [-32.5, -10.5], [-36.5, -8.5], [-40, -5], [-44, -3], [-48.5, -3.5], [-52.5, -1.5], [-56, 2], [-59, 6], [-62.5, 8], [-65.5, 5], [-66.5, 0], [-65.5, -5.5], [-63, -10.5], [-59.5, -14]]
+}

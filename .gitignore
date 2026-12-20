@@ -1,0 +1,8 @@
+node_modules/
+door/notes/
+reef/mind.json
+*.blend1
+__pycache__/
+.DS_Store
+reef/*.glb
+reef/reef.bundle.js

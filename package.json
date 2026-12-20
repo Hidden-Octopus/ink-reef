@@ -1,0 +1,20 @@
+{
+  "name": "ink-reef",
+  "version": "1.0.0",
+  "description": "A small 3D reef where an AI octopus called Ink lives its own day. three.js, built with free tools.",
+  "type": "module",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node door/door.mjs",
+    "test": "node --test src/growth.test.mjs door/door.test.mjs",
+    "grow": "node src/grow.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
